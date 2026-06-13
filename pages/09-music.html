@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SoundWave — Music Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#0a0a0a;color:#fff;overflow-x:hidden}
+section[id]{scroll-margin-top:0}
+.player-layout{display:grid;grid-template-columns:220px 1fr 300px;min-height:100vh}
+.sidebar-player{background:#111;padding:1.5rem;border-right:1px solid #222;position:sticky;top:0;height:100vh}
+.sidebar-player .logo{font-family:'Archivo Black',sans-serif;font-size:1.1rem;background:linear-gradient(90deg,#f43f5e,#8b5cf6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:2rem}
+.sidebar-player nav{display:flex;flex-direction:column;gap:.25rem}
+.sidebar-player nav a{color:#888;text-decoration:none;padding:.6rem .75rem;border-radius:8px;font-size:.9rem;cursor:pointer;transition:all .2s}
+.sidebar-player nav a.active-tab,.sidebar-player nav a:hover{background:rgba(244,63,94,.12);color:#f43f5e}
+.main-player{padding:1.5rem 2rem}
+.main-player h1{font-family:'Archivo Black',sans-serif;font-size:2rem;margin-bottom:.25rem}
+.viz-wrap{margin:1.5rem 0;border-radius:16px;overflow:hidden;border:1px solid #333;background:#111}
+.viz-wrap .hero-3d-stage{min-height:320px}
+.track{display:flex;align-items:center;gap:1rem;padding:.75rem;border-radius:8px;cursor:pointer;transition:background .2s}
+.track:hover,.track.playing{background:rgba(244,63,94,.1)}
+.track.playing .num{color:#f43f5e}
+.track .num{width:24px;color:#666;font-size:.85rem;text-align:center}
+.track .info{flex:1}.track .info h4{font-size:.9rem}.track .info p{font-size:.75rem;color:#666}
+.eq-bars{display:flex;align-items:flex-end;gap:3px;height:36px;margin:1rem 0}
+.eq-bars span{flex:1;background:linear-gradient(180deg,#f43f5e,#8b5cf6);border-radius:2px;animation:eq 1s ease-in-out infinite alternate}
+.eq-bars span:nth-child(odd){animation-delay:.2s}.eq-bars span:nth-child(3n){animation-delay:.4s}
+@keyframes eq{from{transform:scaleY(.2)}to{transform:scaleY(1)}}
+.now-playing{background:#111;padding:1.5rem;border-left:1px solid #222;position:sticky;top:0;height:100vh}
+.np-art{width:100%;aspect-ratio:1;background:linear-gradient(135deg,#f43f5e,#8b5cf6);border-radius:12px;margin-bottom:1rem;display:flex;align-items:center;justify-content:center;font-size:3rem;animation:pulseArt 2s ease-in-out infinite}
+@keyframes pulseArt{50%{transform:scale(1.02);box-shadow:0 0 40px rgba(244,63,94,.3)}}
+.panel-section{display:none}.panel-section.active{display:block}
+#premium{padding:3rem 2rem;text-align:center;background:linear-gradient(135deg,#1a0a2e,#0a0a0a);border-top:1px solid #222}
+#premium button{background:linear-gradient(90deg,#f43f5e,#8b5cf6);border:none;color:#fff;padding:.85rem 2rem;border-radius:50px;font-weight:600;cursor:pointer;font-family:inherit}
+.modal-box{background:#1a1a1a;color:#fff;border:1px solid #333;border-radius:16px;padding:2rem;position:relative}
+@media(max-width:900px){.player-layout{grid-template-columns:1fr}.sidebar-player,.now-playing{display:none;height:auto;position:relative}}
+</style>
+</head>
+<body>
+<div class="player-layout" data-tabs>
+  <aside class="sidebar-player">
+    <div class="logo">SOUNDWAVE</div>
+    <nav>
+      <a href="#" data-tab="home" class="active-tab active">🏠 Home</a>
+      <a href="#" data-tab="search">🔍 Search</a>
+      <a href="#" data-tab="library">📚 Library</a>
+      <a href="#" data-tab="liked">❤️ Liked</a>
+    </nav>
+  </aside>
+  <main class="main-player">
+    <div data-panel="home" class="panel-section active">
+      <h1>Music Is Life</h1>
+      <p style="color:#666;margin-bottom:1rem">50M+ tracks · Hi-Fi audio</p>
+      <div class="viz-wrap reveal"><div class="hero-3d-stage" id="hero3d"></div></div>
+      <div class="eq-bars"><span style="height:60%"></span><span style="height:90%"></span><span style="height:40%"></span><span style="height:75%"></span><span style="height:55%"></span><span style="height:85%"></span><span style="height:45%"></span><span style="height:70%"></span></div>
+      <div id="tracks">
+        <div class="track playing" onclick="playTrack(this,'Neon Dreams','The Midnight')"><span class="num">▶</span><div class="info"><h4>Neon Dreams</h4><p>The Midnight</p></div><span style="color:#666;font-size:.8rem">4:32</span></div>
+        <div class="track" onclick="playTrack(this,'Electric Soul','Daft Punk')"><span class="num">2</span><div class="info"><h4>Electric Soul</h4><p>Daft Punk</p></div><span style="color:#666;font-size:.8rem">5:18</span></div>
+        <div class="track" onclick="playTrack(this,'Starlight','M83')"><span class="num">3</span><div class="info"><h4>Starlight</h4><p>M83</p></div><span style="color:#666;font-size:.8rem">3:45</span></div>
+        <div class="track" onclick="playTrack(this,'Blinding Lights','The Weeknd')"><span class="num">4</span><div class="info"><h4>Blinding Lights</h4><p>The Weeknd</p></div><span style="color:#666;font-size:.8rem">3:20</span></div>
+      </div>
+    </div>
+    <div data-panel="search" class="panel-section"><h1>Search</h1><input type="text" placeholder="Artists, songs, albums..." style="width:100%;padding:1rem;margin-top:1rem;background:#111;border:1px solid #333;border-radius:8px;color:#fff;font-family:inherit"></div>
+    <div data-panel="library" class="panel-section"><h1>Your Library</h1><p style="color:#666;margin-top:1rem">142 saved tracks · 8 playlists</p></div>
+    <div data-panel="liked" class="panel-section"><h1>Liked Songs</h1><p style="color:#666;margin-top:1rem">89 tracks you loved</p></div>
+    <section id="premium"><h2 style="font-family:'Archivo Black',sans-serif;margin-bottom:1rem">3 Months Free Premium</h2><button data-modal="#premModal">Start Free Trial</button></section>
+  </main>
+  <aside class="now-playing">
+    <h3 style="font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:#666;margin-bottom:1rem">Now Playing</h3>
+    <div class="np-art">🎵</div>
+    <h4 id="npTitle" style="margin-bottom:.25rem">Neon Dreams</h4>
+    <p id="npArtist" style="color:#666;font-size:.85rem;margin-bottom:1rem">The Midnight</p>
+    <div class="eq-bars"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  </aside>
+</div>
+<div class="modal-overlay" id="premModal"><div class="modal-box"><button class="modal-close" data-modal-close>×</button><h3 style="font-family:'Archivo Black',sans-serif">Go Premium</h3><p style="color:#888;margin:1rem 0">Ad-free listening, offline mode, Hi-Fi quality.</p><button style="width:100%;padding:1rem;background:linear-gradient(90deg,#f43f5e,#8b5cf6);border:none;color:#fff;border-radius:8px;font-weight:600;cursor:pointer" onclick="alert('Demo: Premium activated!')">Start 3-Month Trial</button></div></div>
+<a href="../index.html" class="back-portfolio" style="background:rgba(10,10,10,.9);border:1px solid #333;color:#888">← All Pages</a>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../js/live3d.js"></script>
+<script src="../js/site.js"></script>
+<script>
+Live3D.create('hero3d', {
+  bgColor: 0x111111, accentColor: 0xf43f5e, accentColor2: 0x8b5cf6, autoRotate: 0.008, mouseStrength: 2.5, cameraZ: 5,
+  build(g, s, THREE) {
+    const bars = [];
+    for (let i = 0; i < 32; i++) {
+      const bar = new THREE.Mesh(new THREE.BoxGeometry(.12, 1, .12), new THREE.MeshPhysicalMaterial({ color: new THREE.Color().setHSL(.85 + i / 32 * .12, .9, .55), emissive: new THREE.Color().setHSL(.85 + i / 32 * .12, .9, .3), emissiveIntensity: .6, metalness: .4 }));
+      const a = (i / 32) * Math.PI * 2;
+      bar.position.set(Math.cos(a) * 1.8, 0, Math.sin(a) * 1.8);
+      bar.userData.i = i;
+      bars.push(bar); g.add(bar);
+    }
+    g.userData.bars = bars;
+    g.add(new THREE.Mesh(new THREE.SphereGeometry(.4, 32, 32), new THREE.MeshPhysicalMaterial({ color: 0xf43f5e, emissive: 0xf43f5e, emissiveIntensity: .8, metalness: .2, clearcoat: 1 }))).position.y = 0;
+  },
+  onFrame(g, t) {
+    (g.userData.bars || []).forEach((bar, i) => {
+      const h = .25 + Math.abs(Math.sin(t * 5 + i * .25)) * 1.8 + Math.abs(Math.sin(t * 8 + i * .4)) * .4;
+      bar.scale.y = h; bar.position.y = h / 2;
+    });
+    if (g.children[g.children.length - 1]) g.children[g.children.length - 1].scale.setScalar(1 + Math.sin(t * 4) * .12);
+  }
+});
+function playTrack(el, title, artist) {
+  document.querySelectorAll('.track').forEach(t => { t.classList.remove('playing'); t.querySelector('.num').textContent = [...document.querySelectorAll('.track')].indexOf(t) + 1; });
+  el.classList.add('playing'); el.querySelector('.num').textContent = '▶';
+  document.getElementById('npTitle').textContent = title;
+  document.getElementById('npArtist').textContent = artist;
+}
+</script>
+</body>
+</html>

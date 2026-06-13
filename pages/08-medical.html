@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediCore — Healthcare</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:#f0fdfa;color:#134e4a}
+section[id]{scroll-margin-top:80px}
+.navbar{display:flex;justify-content:space-between;align-items:center;padding:1rem 5%;background:#fff;box-shadow:0 1px 8px rgba(0,0,0,.04);position:sticky;top:0;z-index:100}
+.navbar .logo{font-weight:700;font-size:1.3rem;color:#0d9488;text-decoration:none}
+.navbar nav{display:flex;gap:2rem}.navbar nav a{color:#64748b;text-decoration:none;font-weight:500;font-size:.9rem}
+.navbar nav a:hover,.navbar nav a.active{color:#0d9488}
+.btn-teal{background:#0d9488;color:#fff;border:none;padding:.65rem 1.4rem;border-radius:12px;font-weight:600;cursor:pointer;font-family:inherit;transition:transform .3s,box-shadow .3s}
+.btn-teal:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(13,148,136,.3)}
+.hero-split{display:grid;grid-template-columns:1fr 1fr;min-height:calc(100vh - 70px);align-items:center;padding:0 5%;gap:3rem}
+.hero-left h1{font-size:clamp(2.2rem,4vw,3.2rem);font-weight:700;line-height:1.15;margin-bottom:1rem}
+.hero-left h1 span{color:#0d9488}
+.hero-left p{color:#64748b;line-height:1.7;margin-bottom:2rem;max-width:420px}
+.trust-badges{display:flex;gap:2rem;margin-top:2rem}
+.trust-badges h4{font-size:1.6rem;font-weight:700;color:#0d9488}.trust-badges p{font-size:.75rem;color:#94a3b8}
+.hero-right .hero-3d-stage{min-height:480px;border-radius:24px;border:2px solid #ccfbf1;box-shadow:0 20px 50px rgba(13,148,136,.12);background:#fff}
+.pulse-wrap{position:relative;display:inline-block}
+.pulse-wrap .pulse-ring{position:absolute;inset:-8px;border-color:#0d9488;color:#0d9488}
+#services{padding:5rem 5%;background:#fff}
+#services h2{text-align:center;font-size:2rem;font-weight:700;margin-bottom:.5rem}
+#services .sub{text-align:center;color:#64748b;margin-bottom:3rem}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;max-width:1000px;margin:0 auto}
+.svc-card{background:#f0fdfa;border-radius:20px;padding:2rem;text-align:center;border:1px solid #ccfbf1;transition:transform .3s,box-shadow .3s;cursor:pointer}
+.svc-card:hover{transform:translateY(-6px);box-shadow:0 12px 30px rgba(13,148,136,.12)}
+.svc-card .icon{width:56px;height:56px;background:#0d9488;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin:0 auto 1rem}
+#appointment{padding:4rem 5%;text-align:center;background:linear-gradient(135deg,#0d9488,#14b8a6);color:#fff;margin:0 5% 4rem;border-radius:24px}
+#appointment h2{font-size:1.8rem;margin-bottom:.5rem}
+.mobile-drawer-panel{background:#fff;color:#134e4a}
+.modal-box{background:#fff;color:#134e4a;border-radius:20px;padding:2rem;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.15)}
+.hamburger{color:#0d9488}
+.back-portfolio{background:rgba(255,255,255,.95);border:1px solid #ccfbf1;color:#0d9488}
+@media(max-width:900px){.hero-split{grid-template-columns:1fr}.svc-grid{grid-template-columns:1fr}.navbar nav{display:none}}
+</style>
+</head>
+<body>
+<header class="navbar" data-mobile-nav="#mobileNav">
+  <a href="#" class="logo">MediCore</a>
+  <nav><a href="#services">Services</a><a href="#doctors">Doctors</a><a href="#appointment">Book</a></nav>
+  <div style="display:flex;gap:1rem;align-items:center">
+    <button class="btn-teal pulse-wrap" data-modal="#apptModal"><span class="pulse-ring"></span>Book Appointment</button>
+    <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<div class="mobile-drawer" id="mobileNav"><div class="mobile-drawer-panel"><a href="#services">Services</a><a href="#doctors">Doctors</a><a href="#appointment">Book</a></div></div>
+<section class="hero-split">
+  <div class="hero-left reveal">
+    <h1>Your Health Is Our <span>Priority</span></h1>
+    <p>Advanced medical technology, experienced physicians, and compassionate care every step of the way.</p>
+    <button class="btn-teal" data-modal="#apptModal">Online Consultation</button>
+    <div class="trust-badges">
+      <div><h4 data-count="200" data-suffix="+">0</h4><p>Doctors</p></div>
+      <div><h4 data-count="50" data-suffix="K+">0</h4><p>Patients</p></div>
+      <div><h4 data-count="98" data-suffix="%">0</h4><p>Success</p></div>
+    </div>
+  </div>
+  <div class="hero-right reveal"><div class="hero-3d-stage" id="hero3d"></div></div>
+</section>
+<section id="services">
+  <h2 class="reveal">Medical Services</h2>
+  <p class="sub reveal">Comprehensive healthcare for you and your family</p>
+  <div class="svc-grid">
+    <div class="svc-card reveal" data-modal="#apptModal"><div class="icon">🩺</div><h3>Telemedicine</h3><p>Video consultations from home</p></div>
+    <div class="svc-card reveal" data-modal="#apptModal"><div class="icon">🔬</div><h3>AI Diagnostics</h3><p>Accurate AI-powered diagnosis</p></div>
+    <div class="svc-card reveal" data-modal="#apptModal"><div class="icon">❤️</div><h3>Cardiology</h3><p>Expert heart specialists</p></div>
+    <div class="svc-card reveal" data-modal="#apptModal"><div class="icon">💊</div><h3>Pharmacy</h3><p>2-hour delivery</p></div>
+    <div class="svc-card reveal" data-modal="#apptModal"><div class="icon">🦷</div><h3>Dentistry</h3><p>Modern dental care</p></div>
+    <div class="svc-card reveal" data-modal="#apptModal"><div class="icon">🏥</div><h3>24/7 Emergency</h3><p>Always available</p></div>
+  </div>
+</section>
+<section id="doctors" style="padding:4rem 5%;text-align:center;max-width:700px;margin:0 auto">
+  <h2 class="reveal" style="font-size:1.8rem;margin-bottom:1rem">Expert Physicians</h2>
+  <p class="reveal" style="color:#64748b;line-height:1.8">200+ board-certified doctors across 30 specialties. Average response time: 15 minutes.</p>
+</section>
+<section id="appointment">
+  <h2 class="reveal">Book an Online Appointment</h2>
+  <p class="reveal" style="opacity:.9;margin:1rem 0 1.5rem">Response within 15 minutes</p>
+  <button class="btn-teal reveal" style="background:#fff;color:#0d9488" data-modal="#apptModal">Schedule Now</button>
+</section>
+<div class="modal-overlay" id="apptModal"><div class="modal-box"><button class="modal-close" data-modal-close>×</button><h3>Schedule Appointment</h3><p style="color:#64748b;margin:1rem 0">Choose date and time for your consultation.</p><input type="date" style="width:100%;padding:.85rem;margin-bottom:.75rem;border:1px solid #ccfbf1;border-radius:8px;font-family:inherit"><select style="width:100%;padding:.85rem;margin-bottom:1rem;border:1px solid #ccfbf1;border-radius:8px;font-family:inherit"><option>General Consultation</option><option>Cardiology</option><option>Dentistry</option></select><button class="btn-teal" style="width:100%" onclick="alert('Demo: Appointment confirmed for tomorrow 10 AM!')">Confirm</button></div></div>
+<a href="../index.html" class="back-portfolio">← All Pages</a>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../js/live3d.js"></script>
+<script src="../js/site.js"></script>
+<script>
+Live3D.create('hero3d', {
+  accentColor: 0x0d9488, accentColor2: 0x6366f1, autoRotate: 0.005, mouseStrength: 1.5, cameraZ: 5, bgColor: 0xffffff,
+  build(g, s, THREE) {
+    const m1 = new THREE.MeshPhysicalMaterial({ color: 0x0d9488, metalness: .4, roughness: .2, emissive: 0x0f766e, emissiveIntensity: .3 });
+    const m2 = new THREE.MeshPhysicalMaterial({ color: 0x6366f1, metalness: .4, roughness: .2, emissive: 0x312e81, emissiveIntensity: .2 });
+    for (let i = 0; i < 24; i++) {
+      const y = (i - 12) * .14, a = i * .5;
+      g.add(Object.assign(new THREE.Mesh(new THREE.SphereGeometry(.1, 12, 12), m1), { position: new THREE.Vector3(Math.cos(a) * .75, y, Math.sin(a) * .75) }));
+      g.add(Object.assign(new THREE.Mesh(new THREE.SphereGeometry(.1, 12, 12), m2), { position: new THREE.Vector3(Math.cos(a + Math.PI) * .75, y, Math.sin(a + Math.PI) * .75) }));
+    }
+    const pulse = new THREE.Mesh(new THREE.SphereGeometry(1.8, 32, 32), new THREE.MeshBasicMaterial({ color: 0x0d9488, transparent: true, opacity: .06, wireframe: true }));
+    pulse.userData.pulse = true; g.add(pulse);
+  },
+  onFrame(g, t) {
+    g.children.forEach(c => { if (c.userData.pulse) c.scale.setScalar(1 + Math.sin(t * 2) * .12); });
+  }
+});
+</script>
+</body>
+</html>

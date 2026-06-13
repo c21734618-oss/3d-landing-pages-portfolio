@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VaultX — Digital Finance</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'IBM Plex Sans',sans-serif;background:#f8fafc;color:#0f172a}
+.app-shell{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+.sidebar{background:#0f172a;color:#fff;padding:2rem 1.5rem;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+.sidebar .logo{font-weight:700;font-size:1.2rem;margin-bottom:2rem}.sidebar .logo span{color:#eab308}
+.sidebar nav{display:flex;flex-direction:column;gap:.35rem;flex:1}
+.sidebar nav a{color:#94a3b8;text-decoration:none;padding:.65rem 1rem;border-radius:8px;font-size:.9rem;transition:all .2s;cursor:pointer}
+.sidebar nav a.active-tab,.sidebar nav a:hover{background:rgba(234,179,8,.15);color:#eab308}
+.hero-3d-banner{margin-bottom:2rem;border-radius:16px;overflow:hidden;border:1px solid #e2e8f0;background:#0f172a}
+.hero-3d-banner .hero-3d-stage{min-height:280px}
+.main{padding:2rem 3rem}
+.top-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem}
+.top-row h1{font-size:1.5rem;font-weight:600}
+.btn-sm{padding:.5rem 1rem;border-radius:8px;font-size:.85rem;font-weight:500;border:none;cursor:pointer;font-family:inherit}
+.btn-sm.primary{background:#0f172a;color:#fff}
+.card{background:#fff;border-radius:16px;padding:1.5rem;box-shadow:0 1px 3px rgba(0,0,0,.06);border:1px solid #e2e8f0;margin-bottom:1.5rem}
+.card-label{font-size:.75rem;color:#64748b;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.5rem}
+.card-value{font-size:2.2rem;font-weight:700}
+.card-value .change{font-size:.85rem;color:#22c55e;margin-left:.5rem}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.stat-mini{background:#fff;border-radius:12px;padding:1.25rem;border:1px solid #e2e8f0}
+.stat-mini h3{font-size:1.4rem;font-weight:700}.stat-mini p{font-size:.8rem;color:#64748b;margin-top:.25rem}
+.feat-item{display:flex;gap:1rem;padding:1rem;background:#fff;border-radius:12px;border:1px solid #e2e8f0;margin-bottom:.75rem}
+.feat-item .icon{width:40px;height:40px;background:#fef3c7;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.panel-section{display:none}.panel-section.active{display:block;animation:fadePanel .4s ease}
+.back-portfolio{left:260px}
+@media(max-width:900px){.app-shell{grid-template-columns:1fr}.sidebar{display:none}.main{padding:1.5rem}.back-portfolio{left:1rem}}
+</style>
+</head>
+<body>
+<div class="app-shell" data-tabs>
+  <aside class="sidebar">
+    <div class="logo">Vault<span>X</span></div>
+    <nav>
+      <a href="#" data-tab="dashboard" class="active-tab active">📊 Dashboard</a>
+      <a href="#" data-tab="accounts">💳 Accounts</a>
+      <a href="#" data-tab="invest">📈 Invest</a>
+      <a href="#" data-tab="crypto">₿ Crypto</a>
+      <a href="#" data-tab="transfers">🌐 Transfers</a>
+      <a href="#" data-tab="settings">⚙️ Settings</a>
+    </nav>
+    <p style="margin-top:auto;font-size:.8rem;opacity:.5;padding-top:1rem;border-top:1px solid rgba(255,255,255,.1)">John D. · Premium</p>
+  </aside>
+  <main class="main">
+    <div class="hero-3d-banner reveal"><div class="hero-3d-stage" id="hero3d"></div></div>
+    <div data-panel="dashboard" class="panel-section active">
+      <div class="top-row"><h1>Good morning, John 👋</h1><button class="btn-sm primary" data-modal="#fundModal">+ Add Funds</button></div>
+      <div class="card reveal"><div class="card-label">Total Balance</div><div class="card-value">$<span data-count="284520">0</span><span class="change">+12.4%</span></div></div>
+      <div class="grid-2 reveal">
+        <div class="stat-mini"><h3>$2B+</h3><p>Transactions</p></div>
+        <div class="stat-mini"><h3>500K+</h3><p>Users</p></div>
+        <div class="stat-mini"><h3>256-bit</h3><p>Encryption</p></div>
+        <div class="stat-mini"><h3>8.0%</h3><p>APY Savings</p></div>
+      </div>
+    </div>
+    <div data-panel="accounts" class="panel-section">
+      <h1 style="margin-bottom:1.5rem">Accounts</h1>
+      <div class="card"><div class="card-label">Checking</div><div class="card-value">$12,450</div></div>
+      <div class="card"><div class="card-label">Savings</div><div class="card-value">$48,200</div></div>
+    </div>
+    <div data-panel="invest" class="panel-section">
+      <h1 style="margin-bottom:1.5rem">Investments</h1>
+      <div class="card"><div class="card-label">Portfolio Value</div><div class="card-value">$156,870<span class="change">+8.2%</span></div></div>
+      <div class="feat-item"><div class="icon">📈</div><div><h4>Auto Invest AI</h4><p>Smart rebalancing based on market conditions</p></div></div>
+    </div>
+    <div data-panel="crypto" class="panel-section">
+      <h1 style="margin-bottom:1.5rem">Crypto Wallet</h1>
+      <div class="grid-2">
+        <div class="stat-mini"><h3>2.4 BTC</h3><p>$156,000</p></div>
+        <div class="stat-mini"><h3>42 ETH</h3><p>$84,000</p></div>
+      </div>
+    </div>
+    <div data-panel="transfers" class="panel-section">
+      <h1 style="margin-bottom:1.5rem">Global Transfers</h1>
+      <p style="color:#64748b;margin-bottom:1rem">Send money to 150+ countries with low fees.</p>
+      <button class="btn-sm primary" data-modal="#fundModal">New Transfer</button>
+    </div>
+    <div data-panel="settings" class="panel-section">
+      <h1 style="margin-bottom:1.5rem">Settings</h1>
+      <div class="feat-item"><div class="icon">🔐</div><div><h4>Biometric Security</h4><p>Face ID enabled</p></div></div>
+      <div class="feat-item"><div class="icon">🔔</div><div><h4>Notifications</h4><p>Email & push alerts on</p></div></div>
+    </div>
+  </main>
+</div>
+<div class="modal-overlay" id="fundModal"><div class="modal-box" style="background:#fff;position:relative;border-radius:16px;padding:2rem"><button class="modal-close" data-modal-close>×</button><h3>Add Funds</h3><p style="color:#64748b;margin:1rem 0">Enter amount to deposit.</p><input type="number" placeholder="Amount ($)" style="width:100%;padding:.85rem;border:1px solid #e2e8f0;border-radius:8px;margin-bottom:1rem;font-family:inherit"><button class="btn-sm primary" style="width:100%;padding:.85rem" onclick="alert('Demo: $500 deposited!')">Confirm Deposit</button></div></div>
+<a href="../index.html" class="back-portfolio">← All Pages</a>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../js/live3d.js"></script>
+<script src="../js/site.js"></script>
+<script>
+Live3D.create('hero3d', {
+  bgColor: 0x0f172a, accentColor: 0xeab308, accentColor2: 0x22c55e, autoRotate: 0.012, mouseStrength: 2.5, cameraZ: 5,
+  build(g, s, THREE) {
+    for (let i = 0; i < 16; i++) {
+      const coin = new THREE.Mesh(new THREE.CylinderGeometry(.45, .45, .07, 32), new THREE.MeshPhysicalMaterial({ color: i % 2 ? 0xeab308 : 0x22c55e, metalness: .95, roughness: .08, emissive: i % 2 ? 0x713f12 : 0x14532d, emissiveIntensity: .25 }));
+      const a = (i / 16) * Math.PI * 2;
+      coin.position.set(Math.cos(a) * 2, Math.sin(i) * .4, Math.sin(a) * 2);
+      coin.userData = { a, i };
+      g.add(coin);
+    }
+  },
+  onFrame(g, t) {
+    g.children.forEach(c => {
+      if (c.userData.a !== undefined) {
+        c.rotation.y = t * 3 + c.userData.i;
+        const a = c.userData.a + t * .5;
+        c.position.y = Math.sin(t * 2 + c.userData.i) * .35;
+        c.position.x = Math.cos(a) * 2;
+        c.position.z = Math.sin(a) * 2;
+      }
+    });
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NexusAI — AI Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Space Grotesk',sans-serif;background:#030014;color:#e2e8f0;overflow-x:hidden}
+body[data-scroll-offset]{--nav-h:72px}
+.grid-overlay{position:fixed;inset:0;background-image:linear-gradient(rgba(99,102,241,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(99,102,241,.05) 1px,transparent 1px);background-size:60px 60px;z-index:0;pointer-events:none}
+.topbar{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1.2rem 4%;border-bottom:1px solid rgba(99,102,241,.2);background:rgba(3,0,20,.9);backdrop-filter:blur(12px);color:#fff}
+.logo{font-weight:700;font-size:1.3rem}.logo span{color:#6366f1}
+.topbar nav{display:flex;gap:2rem;font-size:.85rem;font-family:'JetBrains Mono',monospace}
+.topbar nav a{color:#94a3b8;text-decoration:none;transition:color .2s}.topbar nav a:hover,.topbar nav a.active{color:#fff}
+.btn-glow{padding:.65rem 1.4rem;background:linear-gradient(135deg,#6366f1,#8b5cf6);border:none;border-radius:6px;color:#fff;font-weight:600;font-size:.85rem;cursor:pointer;box-shadow:0 0 30px rgba(99,102,241,.4);transition:transform .3s,box-shadow .3s}
+.btn-glow:hover{transform:translateY(-2px);box-shadow:0 0 50px rgba(99,102,241,.6)}
+.layout{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;min-height:100vh;padding:6rem 4% 4rem;gap:3rem;align-items:center}
+.left .tag{font-family:'JetBrains Mono',monospace;font-size:.75rem;color:#6366f1;border:1px solid rgba(99,102,241,.4);padding:.35rem .8rem;border-radius:4px;display:inline-block;margin-bottom:1.5rem}
+.left h1{font-size:clamp(2.5rem,5vw,4rem);font-weight:700;line-height:1.1;margin-bottom:1.2rem}
+.left h1 em{font-style:normal;background:linear-gradient(90deg,#6366f1,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.left p{color:#94a3b8;font-size:1.05rem;line-height:1.7;margin-bottom:2rem;max-width:480px}
+.terminal{background:#0f0a1f;border:1px solid rgba(99,102,241,.3);border-radius:8px;padding:1rem 1.2rem;font-family:'JetBrains Mono',monospace;font-size:.8rem;margin-bottom:2rem;color:#22c55e;min-height:60px}
+.terminal .prompt{color:#6366f1}
+.actions{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-outline{padding:.85rem 1.6rem;border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;border-radius:6px;font-weight:600;cursor:pointer;transition:background .3s}
+.btn-outline:hover{background:rgba(255,255,255,.06)}
+.metrics{display:flex;gap:2.5rem;margin-top:3rem;padding-top:2rem;border-top:1px solid rgba(255,255,255,.08)}
+.metrics div h3{font-size:1.8rem;color:#fff}.metrics div p{font-size:.8rem;color:#64748b;margin-top:.2rem}
+.right .hero-3d-stage{min-height:520px;border:1px solid rgba(99,102,241,.25);box-shadow:0 0 60px rgba(99,102,241,.15)}
+.hero-hint{position:absolute;bottom:1rem;left:50%;transform:translateX(-50%);font-size:.7rem;color:#64748b;font-family:'JetBrains Mono',monospace;z-index:2;pointer-events:none}
+section[id]{scroll-margin-top:90px}
+.features-strip{position:relative;z-index:2;padding:5rem 4%;background:linear-gradient(180deg,transparent,rgba(99,102,241,.05))}
+.features-strip h2{text-align:center;font-size:2rem;margin-bottom:3rem}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(99,102,241,.2);max-width:1100px;margin:0 auto;border:1px solid rgba(99,102,241,.2)}
+.feat-cell{background:#030014;padding:2rem;transition:background .3s,transform .3s}.feat-cell:hover{background:rgba(99,102,241,.1);transform:scale(1.02)}
+.feat-cell h4{font-size:1rem;margin-bottom:.5rem;color:#6366f1;font-family:'JetBrains Mono',monospace}
+.feat-cell p{font-size:.9rem;color:#94a3b8}
+.pricing{padding:5rem 4%;text-align:center}
+.pricing h2{font-size:2rem;margin-bottom:3rem}
+.price-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;max-width:900px;margin:0 auto}
+.price-card{padding:2.5rem 2rem;border:1px solid rgba(99,102,241,.2);border-radius:12px;background:rgba(99,102,241,.04);transition:transform .3s,border-color .3s}
+.price-card:hover{transform:translateY(-8px);border-color:#6366f1}
+.price-card.featured{border-color:#6366f1;box-shadow:0 0 40px rgba(99,102,241,.2)}
+.price-card h3{font-size:1.2rem;margin-bottom:.5rem}.price-card .amount{font-size:2.5rem;font-weight:700;margin:1rem 0;color:#6366f1}
+.price-card ul{text-align:left;list-style:none;font-size:.9rem;color:#94a3b8;line-height:2}
+.contact{padding:5rem 4% 6rem;text-align:center;background:rgba(99,102,241,.04)}
+.contact h2{font-size:2rem;margin-bottom:1rem}.contact p{color:#94a3b8;margin-bottom:2rem}
+.mobile-drawer-panel{background:#0f0a1f;color:#e2e8f0}
+.modal-box{background:#0f0a1f;color:#e2e8f0;border:1px solid rgba(99,102,241,.3);position:relative}
+.back-portfolio{background:rgba(3,0,20,.9);border:1px solid rgba(99,102,241,.3);color:#94a3b8}
+@media(max-width:900px){.layout{grid-template-columns:1fr;text-align:center}.left p,.metrics{margin-left:auto;margin-right:auto}.metrics{justify-content:center}.feat-grid,.price-cards{grid-template-columns:1fr}.topbar nav{display:none}}
+</style>
+</head>
+<body data-scroll-offset="80">
+<div class="grid-overlay"></div>
+<header class="topbar" data-mobile-nav="#mobileNav">
+  <div class="logo">Nexus<span>AI</span></div>
+  <nav>
+    <a href="#features">Platform</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div style="display:flex;align-items:center;gap:1rem">
+    <button class="btn-glow" data-modal="#trialModal">Start Free Trial</button>
+    <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<div class="mobile-drawer" id="mobileNav">
+  <div class="mobile-drawer-panel">
+    <a href="#features">Platform</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#contact">Contact</a>
+    <a href="../index.html">← Portfolio</a>
+  </div>
+</div>
+<section class="layout">
+  <div class="left reveal">
+    <span class="tag float-badge">// v3.0 — Neural Engine Live</span>
+    <h1>Build the Future with <em>Artificial Intelligence</em></h1>
+    <p>Automate workflows, analyze data at scale, and stay ahead of the competition with the most powerful AI platform for modern businesses.</p>
+    <div class="terminal" id="terminal"><span class="prompt">$</span> <span id="typed"></span><span style="animation:blink 1s infinite">|</span></div>
+    <div class="actions">
+      <button class="btn-glow" data-modal="#trialModal">14-Day Free Trial</button>
+      <button class="btn-outline" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">Watch Demo</button>
+    </div>
+    <div class="metrics">
+      <div><h3 data-count="50" data-suffix="K+">0</h3><p>Active Users</p></div>
+      <div><h3 data-count="99" data-suffix="%">0</h3><p>Accuracy</p></div>
+      <div><h3 data-count="150" data-suffix="+">0</h3><p>Integrations</p></div>
+    </div>
+  </div>
+  <div class="right reveal">
+    <div class="hero-3d-stage" id="hero3d"></div>
+    <span class="hero-hint">↔ Drag · Move mouse to interact</span>
+  </div>
+</section>
+<section id="features" class="features-strip">
+  <h2 class="reveal">Core Capabilities</h2>
+  <div class="feat-grid">
+    <div class="feat-cell reveal"><h4>01 / Analytics</h4><p>Real-time data insights and predictive modeling for smarter decisions.</p></div>
+    <div class="feat-cell reveal"><h4>02 / Automation</h4><p>Delegate repetitive tasks to AI agents and reclaim your time.</p></div>
+    <div class="feat-cell reveal"><h4>03 / Security</h4><p>Enterprise-grade encryption and SOC 2 compliance built in.</p></div>
+    <div class="feat-cell reveal"><h4>04 / API</h4><p>REST & GraphQL APIs with SDKs for every major language.</p></div>
+    <div class="feat-cell reveal"><h4>05 / Dashboard</h4><p>Interactive visualizations and custom reporting panels.</p></div>
+    <div class="feat-cell reveal"><h4>06 / Deploy</h4><p>One-click production deployment with auto-scaling.</p></div>
+  </div>
+</section>
+<section id="pricing" class="pricing">
+  <h2 class="reveal">Simple Pricing</h2>
+  <div class="price-cards">
+    <div class="price-card reveal"><h3>Starter</h3><div class="amount">$29</div><ul><li>✓ 5 AI agents</li><li>✓ Basic analytics</li><li>✓ Email support</li></ul><br><button class="btn-outline" data-modal="#trialModal">Get Started</button></div>
+    <div class="price-card featured reveal"><h3>Pro</h3><div class="amount">$99</div><ul><li>✓ Unlimited agents</li><li>✓ Advanced analytics</li><li>✓ Priority support</li></ul><br><button class="btn-glow" data-modal="#trialModal">Get Started</button></div>
+    <div class="price-card reveal"><h3>Enterprise</h3><div class="amount">Custom</div><ul><li>✓ Custom models</li><li>✓ Dedicated infra</li><li>✓ SLA guarantee</li></ul><br><button class="btn-outline" data-modal="#trialModal">Contact Sales</button></div>
+  </div>
+</section>
+<section id="contact" class="contact">
+  <h2 class="reveal">Ready to Transform?</h2>
+  <p class="reveal">Join 50,000+ teams already using NexusAI</p>
+  <button class="btn-glow reveal" data-modal="#trialModal">Start Free Trial →</button>
+</section>
+<div class="modal-overlay" id="trialModal">
+  <div class="modal-box">
+    <button class="modal-close" data-modal-close>×</button>
+    <h3>Start Your Free Trial</h3>
+    <p>14 days free. No credit card required. Full access to all Pro features.</p>
+    <input type="email" placeholder="Work email" style="width:100%;padding:.85rem;border-radius:8px;border:1px solid rgba(99,102,241,.3);background:#030014;color:#fff;margin-bottom:1rem;font-family:inherit">
+    <button class="btn-glow" style="width:100%" onclick="alert('Demo: Trial activated! (Portfolio preview)')">Activate Trial</button>
+  </div>
+</div>
+<a href="../index.html" class="back-portfolio">← All Pages</a>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../js/live3d.js"></script>
+<script src="../js/site.js"></script>
+<script>
+Live3D.create('hero3d', {
+  fogColor: 0x030014, accentColor: 0x6366f1, accentColor2: 0xec4899, autoRotate: 0.006, mouseStrength: 1.5,
+  build(g, scene, THREE) {
+    const core = new THREE.Mesh(new THREE.TorusKnotGeometry(1.5, .4, 256, 32), new THREE.MeshPhysicalMaterial({ color: 0x6366f1, metalness: .95, roughness: .05, clearcoat: 1, emissive: 0x312e81, emissiveIntensity: .3 }));
+    g.add(core);
+    g.add(new THREE.Mesh(new THREE.TorusKnotGeometry(1.85, .45, 64, 12), new THREE.MeshBasicMaterial({ color: 0x8b5cf6, wireframe: true, transparent: true, opacity: .2 })));
+    for (let i = 0; i < 6; i++) {
+      const orb = new THREE.Mesh(new THREE.IcosahedronGeometry(.15, 0), new THREE.MeshPhysicalMaterial({ color: 0xec4899, emissive: 0xec4899, emissiveIntensity: .8, metalness: .5 }));
+      const a = (i / 6) * Math.PI * 2;
+      orb.position.set(Math.cos(a) * 2.2, Math.sin(a * 2) * .5, Math.sin(a) * 2.2);
+      orb.userData.orbit = a;
+      g.add(orb);
+    }
+    Live3D.addParticles(g, THREE, 600, 0x6366f1, 10);
+  },
+  onFrame(g, t) {
+    g.children.forEach(c => { if (c.userData.orbit !== undefined) { const a = c.userData.orbit + t * .8; c.position.set(Math.cos(a) * 2.2, Math.sin(t * 2 + c.userData.orbit) * .6, Math.sin(a) * 2.2); }});
+  }
+});
+const lines = ['nexus deploy --model gpt-4o', '→ Scaling to 12 regions...', '→ Deployment successful ✓'];
+let li = 0, ci = 0;
+setInterval(() => {
+  const el = document.getElementById('typed');
+  if (!el) return;
+  el.textContent = lines[li].slice(0, ci++);
+  if (ci > lines[li].length) { ci = 0; li = (li + 1) % lines.length; setTimeout(() => el.textContent = '', 800); }
+}, 80);
+</script>
+<style>@keyframes blink{50%{opacity:0}}</style>
+</body>
+</html>

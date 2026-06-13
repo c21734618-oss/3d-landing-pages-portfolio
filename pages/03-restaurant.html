@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Savoré — Fine Dining</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:ital,wght@0,300;0,400;1,300&family=Italiana&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Cormorant Infant',serif;background:#1a0f0a;color:#f5ebe0;min-height:100vh}
+section[id]{scroll-margin-top:80px}
+.top-nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1.5rem 5%;background:rgba(26,15,10,.9);backdrop-filter:blur(10px)}
+.top-nav .brand{font-family:'Italiana',serif;letter-spacing:.4em;font-size:.9rem;color:#c9a87c;text-decoration:none}
+.top-nav nav{display:flex;gap:2rem}.top-nav nav a{color:rgba(245,235,224,.6);text-decoration:none;font-size:.85rem;letter-spacing:.15em;text-transform:uppercase;transition:color .3s}
+.top-nav nav a:hover,.top-nav nav a.active{color:#c9a87c}
+.hero-center{padding:8rem 2rem 3rem;text-align:center;max-width:900px;margin:0 auto}
+.hero-3d-stage{max-width:420px;height:420px;margin:0 auto 2rem;border:1px solid rgba(201,168,124,.2);border-radius:50%;background:radial-gradient(circle,rgba(201,168,124,.08),transparent)}
+.hero-center h1{font-family:'Italiana',serif;font-size:clamp(2.5rem,6vw,4rem);font-weight:400;margin-bottom:.5rem}
+.hero-center .sub{color:#c9a87c;letter-spacing:.3em;font-size:.85rem;margin-bottom:1.5rem}
+.tagline{font-size:1.3rem;font-style:italic;opacity:.85;margin-bottom:2rem;line-height:1.7}
+.reserve{display:inline-block;padding:1rem 3rem;border:1px solid #c9a87c;color:#c9a87c;text-decoration:none;font-size:.8rem;letter-spacing:.25em;text-transform:uppercase;cursor:pointer;background:none;font-family:inherit;transition:all .5s}
+.reserve:hover{background:#c9a87c;color:#1a0f0a}
+#menu{padding:4rem 2rem;max-width:640px;margin:0 auto}
+#menu h2{font-family:'Italiana',serif;text-align:center;color:#c9a87c;font-size:1.8rem;margin-bottom:2.5rem;font-weight:400}
+.menu-item{display:flex;justify-content:space-between;padding:1.5rem 0;border-bottom:1px solid rgba(201,168,124,.15);transition:padding-left .3s}
+.menu-item:hover{padding-left:1rem}
+.menu-item h3{font-size:1.2rem;font-weight:400}.menu-item p{font-size:.9rem;opacity:.5;font-style:italic;margin-top:.3rem}
+.menu-item .price{font-family:'Italiana',serif;color:#c9a87c;font-size:1.1rem}
+#reservation{padding:5rem 2rem;text-align:center;background:rgba(201,168,124,.05)}
+#reservation h2{font-family:'Italiana',serif;font-size:2rem;color:#c9a87c;margin-bottom:1rem;font-weight:400}
+.mobile-drawer-panel{background:#1a0f0a;color:#f5ebe0}
+.modal-box{background:#2a1a10;color:#f5ebe0;border:1px solid rgba(201,168,124,.3);position:relative}
+.hamburger{color:#c9a87c}
+.back-portfolio{background:rgba(26,15,10,.9);border:1px solid rgba(201,168,124,.3);color:#c9a87c}
+@media(max-width:768px){.top-nav nav{display:none}}
+</style>
+</head>
+<body>
+<header class="top-nav" data-mobile-nav="#mobileNav">
+  <a href="#" class="brand">SAVORÉ</a>
+  <nav><a href="#menu">Menu</a><a href="#experience">Experience</a><a href="#reservation">Reserve</a></nav>
+  <div style="display:flex;gap:1rem;align-items:center">
+    <button class="reserve" data-modal="#reserveModal" style="padding:.6rem 1.5rem">Book</button>
+    <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<div class="mobile-drawer" id="mobileNav"><div class="mobile-drawer-panel"><a href="#menu">Menu</a><a href="#experience">Experience</a><a href="#reservation">Reserve</a></div></div>
+<section class="hero-center">
+  <div class="hero-3d-stage float-badge reveal" id="hero3d"></div>
+  <h1 class="reveal">The Art of Taste</h1>
+  <p class="sub reveal">MICHELIN STAR · EST. 2008</p>
+  <p class="tagline reveal">"An unforgettable gastronomic journey crafted by world-renowned chefs."</p>
+  <button class="reserve reveal" data-modal="#reserveModal">Reserve a Table</button>
+</section>
+<section id="menu">
+  <h2 class="reveal">Chef's Selection</h2>
+  <div class="menu-item reveal"><div><h3>Truffle Risotto</h3><p>Carnaroli rice, black truffle, aged parmesan</p></div><span class="price">$68</span></div>
+  <div class="menu-item reveal"><div><h3>Wagyu Tenderloin</h3><p>A5 Japanese beef, bone marrow, seasonal vegetables</p></div><span class="price">$145</span></div>
+  <div class="menu-item reveal"><div><h3>Lobster Bisque</h3><p>Maine lobster, saffron, cognac cream</p></div><span class="price">$42</span></div>
+  <div class="menu-item reveal"><div><h3>Chocolate Soufflé</h3><p>Valrhona dark chocolate, vanilla ice cream</p></div><span class="price">$28</span></div>
+</section>
+<section id="experience" style="padding:4rem 2rem;text-align:center;max-width:600px;margin:0 auto">
+  <h2 class="reveal" style="font-family:'Italiana',serif;color:#c9a87c;font-size:1.8rem;margin-bottom:1.5rem;font-weight:400">The Experience</h2>
+  <p class="reveal" style="line-height:1.9;opacity:.75">500+ premium wines, live jazz on weekends, and a chef's table for intimate gatherings of up to 8 guests.</p>
+</section>
+<section id="reservation">
+  <h2 class="reveal">Reserve Your Table</h2>
+  <p class="reveal" style="opacity:.6;margin-bottom:2rem">Tuesday — Saturday · 6:00 PM — 11:00 PM</p>
+  <button class="reserve reveal" data-modal="#reserveModal">Book Now</button>
+</section>
+<div class="modal-overlay" id="reserveModal"><div class="modal-box"><button class="modal-close" data-modal-close>×</button><h3 style="font-family:'Italiana',serif;font-weight:400">Table Reservation</h3><p>Select your preferred date and party size.</p><input type="date" style="width:100%;padding:.85rem;margin-bottom:.75rem;background:#1a0f0a;border:1px solid rgba(201,168,124,.3);color:#fff;border-radius:4px"><select style="width:100%;padding:.85rem;margin-bottom:1rem;background:#1a0f0a;border:1px solid rgba(201,168,124,.3);color:#fff;border-radius:4px"><option>2 guests</option><option>4 guests</option><option>6 guests</option><option>8 guests</option></select><button class="reserve" style="width:100%;border:none" onclick="alert('Demo: Table reserved for 8 PM!')">Confirm Reservation</button></div></div>
+<a href="../index.html" class="back-portfolio">← All Pages</a>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../js/live3d.js"></script>
+<script src="../js/site.js"></script>
+<script>
+Live3D.create('hero3d', {
+  accentColor: 0xc9a87c, accentColor2: 0xf97316, autoRotate: 0.008, mouseStrength: 1.8, cameraZ: 5,
+  build(g, s, THREE) {
+    g.add(new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.6, .08, 64), new THREE.MeshPhysicalMaterial({ color: 0xf5ebe0, metalness: .95, roughness: .08 })));
+    const food = new THREE.Mesh(new THREE.SphereGeometry(.75, 48, 48), new THREE.MeshPhysicalMaterial({ color: 0xc9a87c, metalness: .3, roughness: .35, clearcoat: 1, emissive: 0x92400e, emissiveIntensity: .15 }));
+    food.position.y = .5; food.userData.isFood = true; g.add(food);
+    const steamGeo = new THREE.BufferGeometry(), N = 120, pos = new Float32Array(N * 3);
+    for (let i = 0; i < N; i++) { pos[i*3] = (Math.random()-.5)*1.2; pos[i*3+1] = Math.random()*1.2+.4; pos[i*3+2] = (Math.random()-.5)*1.2; }
+    steamGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    g.userData.steam = new THREE.Points(steamGeo, new THREE.PointsMaterial({ color: 0xffffff, size: .05, transparent: true, opacity: .35 }));
+    g.add(g.userData.steam);
+  },
+  onFrame(g, t) {
+    g.children.forEach(c => { if (c.userData.isFood) c.scale.setScalar(1 + Math.sin(t * 2.5) * .04); });
+    const p = g.userData.steam.geometry.attributes.position.array;
+    for (let i = 0; i < p.length / 3; i++) { p[i*3+1] += .012; p[i*3] += Math.sin(t + i) * .003; if (p[i*3+1] > 2.5) p[i*3+1] = .4; }
+    g.userData.steam.geometry.attributes.position.needsUpdate = true;
+  }
+});
+</script>
+</body>
+</html>

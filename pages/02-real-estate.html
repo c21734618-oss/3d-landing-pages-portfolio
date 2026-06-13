@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skyline Estates — Luxury Real Estate</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Montserrat',sans-serif;background:#0c0a09;color:#fafaf9}
+section[id]{scroll-margin-top:20px}
+.hero-split{position:relative;min-height:100vh;display:grid;grid-template-columns:1fr 1fr}
+.hero-3d-wrap{position:relative;min-height:100vh}
+.hero-3d-wrap .hero-3d-stage{min-height:100vh;border-radius:0;position:absolute;inset:0}
+.hero-copy{padding:8rem 6% 4rem;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}
+.eyebrow{font-size:.7rem;letter-spacing:.4em;text-transform:uppercase;color:#d97706;margin-bottom:1.5rem}
+.hero-copy h1{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,6vw,5.5rem);font-weight:400;line-height:1.05;margin-bottom:1.5rem}
+.hero-copy h1 i{font-style:italic;color:#f59e0b}
+.hero-copy p{font-weight:300;line-height:1.8;opacity:.75;max-width:420px;margin-bottom:2.5rem}
+.gold-btn{display:inline-block;padding:1rem 2.5rem;background:transparent;border:1px solid #d97706;color:#f59e0b;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:all .4s}
+.gold-btn:hover{background:#d97706;color:#0c0a09}
+.side-nav{position:fixed;right:0;top:0;bottom:0;z-index:100;width:70px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;background:rgba(12,10,9,.6);backdrop-filter:blur(10px);border-left:1px solid rgba(217,119,6,.2)}
+.side-nav a{color:rgba(255,255,255,.4);text-decoration:none;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;writing-mode:vertical-rl;transform:rotate(180deg);transition:color .3s;padding:.5rem 0}
+.side-nav a:hover,.side-nav a.active{color:#f59e0b}
+.stats-bar{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1)}
+.stats-bar div{padding:3rem;text-align:center;border-right:1px solid rgba(255,255,255,.1)}
+.stats-bar h3{font-family:'Cormorant Garamond',serif;font-size:2.5rem;color:#f59e0b;font-weight:400}
+.stats-bar p{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;opacity:.5;margin-top:.5rem}
+.listings{padding:6rem 8%}
+.listings-header{display:flex;justify-content:space-between;margin-bottom:3rem;border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:2rem}
+.listings-header h2{font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:400}
+.listing-row{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.listing-card{border:1px solid rgba(255,255,255,.08);padding:2rem;cursor:pointer;transition:all .4s}
+.listing-card:hover{border-color:#d97706;transform:translateY(-6px)}
+.listing-card .num{font-family:'Cormorant Garamond',serif;font-size:3rem;color:rgba(217,119,6,.3)}
+.listing-card h3{font-family:'Cormorant Garamond',serif;font-size:1.5rem;margin:1rem 0 .5rem;font-weight:400}
+.listing-card p{font-size:.85rem;opacity:.6;line-height:1.7}
+.listing-card .price{margin-top:1.5rem;font-size:.8rem;letter-spacing:.15em;color:#f59e0b}
+#contact{padding:5rem 8%;text-align:center;background:rgba(217,119,6,.05)}
+#contact h2{font-family:'Cormorant Garamond',serif;font-size:2.5rem;margin-bottom:1rem;font-weight:400}
+.mobile-drawer-panel{background:#0c0a09;color:#fafaf9}
+.modal-box{background:#1a1512;color:#fafaf9;border:1px solid rgba(217,119,6,.3);position:relative}
+.hamburger{position:fixed;top:1.5rem;left:1.5rem;z-index:110;color:#f59e0b}
+.back-portfolio{background:rgba(12,10,9,.9);border:1px solid rgba(217,119,6,.3);color:#f59e0b}
+@media(max-width:900px){.hero-split{grid-template-columns:1fr}.hero-3d-wrap{min-height:50vh}.listing-row,.stats-bar{grid-template-columns:1fr}.side-nav{display:none}}
+</style>
+</head>
+<body>
+<nav class="side-nav">
+  <a href="#properties">Properties</a>
+  <a href="#services">Services</a>
+  <a href="#contact">Contact</a>
+</nav>
+<div style="position:fixed;top:1.5rem;left:1.5rem;z-index:110" data-mobile-nav="#mobileNav">
+  <button class="hamburger" aria-label="Menu" style="color:#f59e0b"><span style="background:#f59e0b"></span><span style="background:#f59e0b"></span><span style="background:#f59e0b"></span></button>
+</div>
+<div class="mobile-drawer" id="mobileNav"><div class="mobile-drawer-panel"><a href="#properties">Properties</a><a href="#services">Services</a><a href="#contact">Contact</a><a href="../index.html">Portfolio</a></div></div>
+<section class="hero-split">
+  <div class="hero-copy reveal">
+    <p class="eyebrow">Premium Real Estate — Est. 2011</p>
+    <h1>Your Dream <i>Home</i> Awaits</h1>
+    <p>Discover exceptional properties in the world's most prestigious locations. Modern architecture, breathtaking views, and white-glove service.</p>
+    <a href="#properties" class="gold-btn">Explore Properties</a>
+  </div>
+  <div class="hero-3d-wrap"><div class="hero-3d-stage full-bleed" id="hero3d"></div></div>
+</section>
+<section class="stats-bar reveal">
+  <div><h3 data-count="850" data-suffix="+">0</h3><p>Premium Listings</p></div>
+  <div><h3 data-count="3200" data-suffix="+">0</h3><p>Happy Clients</p></div>
+  <div><h3 data-count="15">0</h3><p>Years Experience</p></div>
+  <div><h3 data-count="40">0</h3><p>Global Cities</p></div>
+</section>
+<section id="properties" class="listings">
+  <div class="listings-header reveal"><h2>Featured</h2><span style="color:#d97706;font-size:.75rem;letter-spacing:.2em">CURATED SELECTION</span></div>
+  <div class="listing-row">
+    <div class="listing-card reveal" data-modal="#bookModal"><div class="num">01</div><h3>Skyline Penthouse</h3><p>360° panoramic views, private rooftop pool, smart home integration in downtown Manhattan.</p><div class="price">FROM $4.2M</div></div>
+    <div class="listing-card reveal" data-modal="#bookModal"><div class="num">02</div><h3>Marina Villa</h3><p>Waterfront luxury with private dock, infinity pool, and Mediterranean-inspired architecture.</p><div class="price">FROM $2.8M</div></div>
+    <div class="listing-card reveal" data-modal="#bookModal"><div class="num">03</div><h3>Alpine Retreat</h3><p>Mountain estate with spa, wine cellar, and helicopter pad nestled in the Swiss Alps.</p><div class="price">FROM $6.5M</div></div>
+  </div>
+</section>
+<section id="services" class="listings" style="padding-top:0">
+  <div class="listings-header reveal"><h2>Services</h2></div>
+  <div class="listing-row">
+    <div class="listing-card reveal"><div class="num">◆</div><h3>Virtual Tours</h3><p>Explore every property in immersive 3D from anywhere in the world.</p></div>
+    <div class="listing-card reveal"><div class="num">◆</div><h3>Legal Support</h3><p>Full due diligence and documentation handled by our expert team.</p></div>
+    <div class="listing-card reveal"><div class="num">◆</div><h3>Global Network</h3><p>Properties in Dubai, London, New York, and 37 more cities.</p></div>
+  </div>
+</section>
+<section id="contact">
+  <h2 class="reveal">Schedule a Private Viewing</h2>
+  <p class="reveal" style="opacity:.6;margin:1rem 0 2rem">Our consultants are available 7 days a week</p>
+  <button class="gold-btn reveal" data-modal="#bookModal">Book Consultation</button>
+</section>
+<div class="modal-overlay" id="bookModal"><div class="modal-box"><button class="modal-close" data-modal-close>×</button><h3>Book a Viewing</h3><p>Leave your details and our luxury advisor will contact you within 2 hours.</p><input type="text" placeholder="Full name" style="width:100%;padding:.85rem;margin-bottom:.75rem;background:#0c0a09;border:1px solid rgba(217,119,6,.3);color:#fff;border-radius:4px"><input type="email" placeholder="Email" style="width:100%;padding:.85rem;margin-bottom:1rem;background:#0c0a09;border:1px solid rgba(217,119,6,.3);color:#fff;border-radius:4px"><button class="gold-btn" style="border:none;width:100%" onclick="alert('Demo: Viewing scheduled!')">Confirm Booking</button></div></div>
+<a href="../index.html" class="back-portfolio">← All Pages</a>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../js/live3d.js"></script>
+<script src="../js/site.js"></script>
+<script>
+Live3D.create('hero3d', {
+  fogColor: 0x0c0a09, fogDensity: 0.02, accentColor: 0xf59e0b, accentColor2: 0xd97706, autoRotate: 0.003, cameraZ: 10,
+  build(g, s, THREE) {
+    const gold = new THREE.MeshPhysicalMaterial({ color: 0xd97706, metalness: .8, roughness: .2, emissive: 0x92400e, emissiveIntensity: .2 });
+    const glass = new THREE.MeshPhysicalMaterial({ color: 0x88ccff, metalness: .9, roughness: .05, transparent: true, opacity: .45 });
+    for (let i = 0; i < 10; i++) {
+      const h = .6 + Math.random() * 2.8, w = .35 + Math.random() * .45;
+      const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, w), i % 2 ? glass : gold);
+      b.position.set((i - 5) * 1.1, h / 2 - 1.2, (Math.random() - .5) * 1.5);
+      b.userData.baseY = b.position.y;
+      b.userData.i = i;
+      g.add(b);
+    }
+    g.add(new THREE.Mesh(new THREE.BoxGeometry(14, .1, 5), new THREE.MeshPhysicalMaterial({ color: 0x1a1a1a, metalness: .9 }))).position.y = -1.2;
+    Live3D.addParticles(g, THREE, 300, 0xf59e0b, 14);
+  },
+  onFrame(g, t) {
+    g.children.forEach(c => { if (c.userData.baseY !== undefined) c.position.y = c.userData.baseY + Math.sin(t * 1.5 + c.userData.i) * .04; });
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduVerse — Online Learning</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Nunito',sans-serif;background:#fefce8;color:#1e293b}
+section[id]{scroll-margin-top:80px}
+.top-nav{display:flex;justify-content:space-between;align-items:center;padding:1rem 5%;background:rgba(254,252,232,.95);backdrop-filter:blur(10px);position:sticky;top:0;z-index:100;border-bottom:1px solid #fde68a}
+.top-nav .logo{font-weight:800;font-size:1.3rem;color:#3b82f6;text-decoration:none}.top-nav .logo span{color:#6366f1}
+.top-nav nav{display:flex;gap:1.5rem;align-items:center}
+.top-nav nav a{color:#64748b;text-decoration:none;font-weight:600;font-size:.9rem}
+.top-nav nav a:hover,.top-nav nav a.active{color:#3b82f6}
+.btn-blue{background:#3b82f6;color:#fff;border:none;padding:.6rem 1.3rem;border-radius:50px;font-weight:700;font-size:.85rem;cursor:pointer;font-family:inherit}
+.hero-bento{padding:3rem 5%}
+.hero-top{display:grid;grid-template-columns:1fr 380px;gap:2rem;align-items:center;margin-bottom:3rem}
+.hero-top h1{font-size:clamp(2.2rem,4vw,3.5rem);font-weight:800;line-height:1.15}
+.hero-top h1 span{background:linear-gradient(90deg,#3b82f6,#6366f1);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-top p{color:#64748b;line-height:1.7;margin-top:1rem;max-width:480px}
+.hero-top .hero-3d-stage{min-height:360px;border-radius:24px;border:2px solid #bfdbfe;background:#fff;box-shadow:0 20px 50px rgba(59,130,246,.1)}
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:auto auto;gap:1rem;max-width:1100px}
+.bento-card{border-radius:20px;padding:1.5rem;min-height:160px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;transition:transform .35s,box-shadow .35s}
+.bento-card:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 16px 40px rgba(0,0,0,.08)}
+.bento-card.large{grid-column:span 2;grid-row:span 2;min-height:340px;padding:2rem}
+.bento-card.wide{grid-column:span 2}
+.card-blue{background:linear-gradient(135deg,#dbeafe,#eff6ff);color:#1e40af}
+.card-purple{background:linear-gradient(135deg,#ede9fe,#f5f3ff);color:#5b21b6}
+.card-green{background:linear-gradient(135deg,#dcfce7,#f0fdf4);color:#166534}
+.card-orange{background:linear-gradient(135deg,#ffedd5,#fff7ed);color:#9a3412}
+.card-pink{background:linear-gradient(135deg,#fce7f3,#fdf2f8);color:#9d174d}
+.card-teal{background:linear-gradient(135deg,#ccfbf1,#f0fdfa);color:#115e59}
+.bento-card .emoji{font-size:2rem;margin-bottom:.5rem}
+.bento-card h3{font-size:1rem;margin-bottom:.3rem}
+.bento-card p{font-size:.85rem;opacity:.8}
+.tag{display:inline-block;padding:.2rem .6rem;border-radius:50px;font-size:.7rem;font-weight:700;background:rgba(255,255,255,.6);margin-top:.75rem;width:fit-content}
+#pricing{padding:4rem 5%;text-align:center;background:#fff;margin-top:2rem}
+#pricing h2{font-size:2rem;margin-bottom:2rem}
+.price-row{display:flex;justify-content:center;gap:1.5rem;flex-wrap:wrap}
+.price-box{padding:2rem;border-radius:20px;border:2px solid #e2e8f0;min-width:240px;transition:transform .3s}
+.price-box:hover{transform:translateY(-4px)}
+.price-box.featured{border-color:#3b82f6;box-shadow:0 12px 40px rgba(59,130,246,.15)}
+.mobile-drawer-panel{background:#fefce8;color:#1e293b}
+.modal-box{background:#fff;border-radius:20px;padding:2rem;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.1)}
+.hamburger{color:#3b82f6}
+.back-portfolio{background:rgba(255,255,255,.95);border:1px solid #bfdbfe;color:#3b82f6}
+@media(max-width:900px){.hero-top{grid-template-columns:1fr}.bento{grid-template-columns:1fr 1fr}.bento-card.large,.bento-card.wide{grid-column:span 2;grid-row:span 1;min-height:180px}.top-nav nav a:not(.btn-blue){display:none}}
+</style>
+</head>
+<body>
+<nav class="top-nav" data-mobile-nav="#mobileNav">
+  <a href="#" class="logo">Edu<span>Verse</span></a>
+  <nav><a href="#courses">Courses</a><a href="#pricing">Pricing</a><a href="#about">About</a><button class="btn-blue" data-modal="#signupModal">Start Free</button></nav>
+  <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-drawer" id="mobileNav"><div class="mobile-drawer-panel"><a href="#courses">Courses</a><a href="#pricing">Pricing</a><a href="#about">About</a><a href="#" data-modal="#signupModal">Start Free</a></div></div>
+<section class="hero-bento">
+  <div class="hero-top">
+    <div class="reveal">
+      <h1>Knowledge Is <span>Power</span></h1>
+      <p>Learn from world-class instructors. Professional courses, certificates, and career opportunities await.</p>
+      <button class="btn-blue" style="margin-top:1.5rem" data-modal="#signupModal">Start Learning Free →</button>
+    </div>
+    <div class="hero-3d-stage float-badge reveal" id="hero3d"></div>
+  </div>
+  <div id="courses" class="bento">
+    <div class="bento-card large card-blue reveal" data-modal="#signupModal"><div><div class="emoji">💻</div><h3>Web Development</h3><p>HTML, CSS, JavaScript, React, Node.js — zero to hero.</p></div><span class="tag">48 lessons · Popular</span></div>
+    <div class="bento-card card-purple reveal" data-modal="#signupModal"><div class="emoji">🎨</div><h3>UI/UX Design</h3><p>Figma & prototyping</p><span class="tag">32 lessons</span></div>
+    <div class="bento-card card-green reveal" data-modal="#signupModal"><div class="emoji">📊</div><h3>Data Science</h3><p>Python & ML</p><span class="tag">56 lessons</span></div>
+    <div class="bento-card card-orange reveal" data-modal="#signupModal"><div class="emoji">📱</div><h3>Mobile Dev</h3><p>React Native</p><span class="tag">40 lessons</span></div>
+    <div class="bento-card wide card-pink reveal" data-modal="#signupModal"><div class="emoji">🚀</div><h3>Startup & Business</h3><p>Silicon Valley experts teach growth & marketing</p><span class="tag">24 lessons</span></div>
+    <div class="bento-card card-teal reveal" data-modal="#signupModal"><div class="emoji">🎓</div><h3>Certificates</h3><p>Industry recognized</p><span class="tag">Verified</span></div>
+  </div>
+</section>
+<section id="pricing">
+  <h2 class="reveal">Choose Your Plan</h2>
+  <div class="price-row reveal">
+    <div class="price-box"><h3>Free</h3><p style="font-size:2rem;font-weight:800;margin:1rem 0;color:#3b82f6">$0</p><p style="color:#64748b;font-size:.9rem">Limited courses</p><br><button class="btn-blue" data-modal="#signupModal">Get Started</button></div>
+    <div class="price-box featured"><h3>Pro</h3><p style="font-size:2rem;font-weight:800;margin:1rem 0;color:#3b82f6">$19/mo</p><p style="color:#64748b;font-size:.9rem">All courses + certs</p><br><button class="btn-blue" data-modal="#signupModal">Go Pro</button></div>
+  </div>
+</section>
+<section id="about" style="padding:4rem 5%;text-align:center;max-width:600px;margin:0 auto">
+  <p class="reveal" style="line-height:1.8;color:#64748b"><strong data-count="500" data-suffix="K+">0</strong> students · <strong data-count="5000" data-suffix="+">0</strong> courses · <strong data-count="4.9" data-decimal="true">0</strong>★ rating</p>
+</section>
+<div class="modal-overlay" id="signupModal"><div class="modal-box"><button class="modal-close" data-modal-close>×</button><h3>Start Learning Free</h3><p style="color:#64748b;margin:1rem 0">No credit card required.</p><input type="email" placeholder="Email address" style="width:100%;padding:.85rem;border:2px solid #bfdbfe;border-radius:12px;margin-bottom:1rem;font-family:inherit"><button class="btn-blue" style="width:100%;padding:.85rem" onclick="alert('Demo: Welcome to EduVerse!')">Create Account</button></div></div>
+<a href="../index.html" class="back-portfolio">← All Pages</a>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../js/live3d.js"></script>
+<script src="../js/site.js"></script>
+<script>
+Live3D.create('hero3d', {
+  bgColor: 0xffffff, accentColor: 0x3b82f6, accentColor2: 0x6366f1, autoRotate: 0.006, mouseStrength: 2, cameraZ: 5,
+  build(g, s, THREE) {
+    for (let i = 0; i < 5; i++) {
+      const b = new THREE.Mesh(new THREE.BoxGeometry(1.1, .14, 1.5), new THREE.MeshPhysicalMaterial({ color: [0x3b82f6, 0x6366f1, 0x8b5cf6, 0x06b6d4, 0x22c55e][i], metalness: .25, roughness: .35, emissive: [0x1e40af, 0x4338ca, 0x5b21b6, 0x0e7490, 0x14532d][i], emissiveIntensity: .15 }));
+      b.position.set((i - 2) * .28, i * .18, -i * .08); b.rotation.y = (i - 2) * .12; b.userData.i = i; g.add(b);
+    }
+    const sphere = new THREE.Mesh(new THREE.IcosahedronGeometry(.65, 1), new THREE.MeshPhysicalMaterial({ color: 0x3b82f6, wireframe: true, transparent: true, opacity: .5, emissive: 0x3b82f6, emissiveIntensity: .3 }));
+    sphere.position.y = 1.4; sphere.userData.float = true; g.add(sphere);
+    Live3D.addParticles(g, THREE, 250, 0x6366f1, 7);
+  },
+  onFrame(g, t) {
+    g.children.forEach(c => {
+      if (c.userData.i !== undefined) c.position.y = c.userData.i * .18 + Math.sin(t * 2 + c.userData.i) * .06;
+      if (c.userData.float) { c.rotation.x = t * .6; c.rotation.z = t * .4; c.position.y = 1.4 + Math.sin(t * 1.5) * .15; }
+    });
+  }
+});
+</script>
+</body>
+</html>

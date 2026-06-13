@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUXÉ — High Fashion</title>
+<link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Work+Sans:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Work Sans',sans-serif;background:#fafafa;color:#111}
+section[id]{scroll-margin-top:80px}
+header{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1.5rem 5%;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);border-bottom:1px solid #eee}
+header .logo{font-family:'Tenor Sans',sans-serif;font-size:1.4rem;letter-spacing:.3em;text-decoration:none;color:#111}
+header nav{display:flex;gap:2rem;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase}
+header nav a{color:#888;text-decoration:none}header nav a:hover,header nav a.active{color:#111}
+.hero-editorial{display:grid;grid-template-columns:1fr 1fr;min-height:100vh;padding-top:80px}
+.hero-3d-col{background:#111;position:relative;min-height:calc(100vh - 80px)}
+.hero-3d-col .hero-3d-stage{position:absolute;inset:0;border-radius:0}
+.hero-text{padding:4rem 5%;display:flex;flex-direction:column;justify-content:center}
+.hero-text .season{font-size:.65rem;letter-spacing:.4em;text-transform:uppercase;color:#999;margin-bottom:1rem}
+.hero-text h1{font-family:'Tenor Sans',sans-serif;font-size:clamp(3rem,8vw,6rem);font-weight:400;line-height:.9}
+.hero-text p{margin-top:1.5rem;font-weight:300;line-height:1.8;color:#666;max-width:380px}
+.shop-link{display:inline-block;margin-top:2rem;padding:.8rem 2rem;border:1px solid #111;text-decoration:none;color:#111;font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;transition:all .4s;width:fit-content}
+.shop-link:hover{background:#111;color:#fff}
+#collection{padding:4rem 0;overflow:hidden}
+#collection h2{font-family:'Tenor Sans',sans-serif;font-size:.7rem;letter-spacing:.4em;text-transform:uppercase;text-align:center;margin-bottom:2rem;color:#999}
+.scroll-track{display:flex;gap:1.5rem;padding:0 5%;overflow-x:auto;scroll-snap-type:x mandatory}
+.scroll-track::-webkit-scrollbar{height:3px}.scroll-track::-webkit-scrollbar-thumb{background:#111}
+.coll-card{flex:0 0 260px;scroll-snap-align:start;cursor:pointer;transition:transform .4s}
+.coll-card:hover{transform:scale(1.03)}
+.coll-card .img{height:340px;background:linear-gradient(135deg,#fce4ec,#f3e5f5);margin-bottom:1rem;position:relative;overflow:hidden}
+.coll-card .img .hero-3d-stage{position:absolute;inset:0;min-height:100%;opacity:.6;border-radius:0}
+.coll-card h3{font-family:'Tenor Sans',sans-serif;font-size:1rem;font-weight:400}
+.coll-card p{font-size:.8rem;color:#888}.coll-card .price{font-size:.75rem;letter-spacing:.15em;margin-top:.5rem}
+#about{padding:6rem 5%;background:#111;color:#fff;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+#about h2{font-family:'Tenor Sans',serif;font-size:2.2rem;font-weight:400;line-height:1.3}
+#about p{font-weight:300;line-height:1.8;opacity:.7}
+.mobile-drawer-panel{background:#fff;color:#111}
+.modal-box{background:#fff;color:#111;border:1px solid #eee;position:relative}
+.hamburger{color:#111}
+.back-portfolio{background:rgba(255,255,255,.9);border:1px solid #ddd;color:#111}
+@media(max-width:768px){.hero-editorial{grid-template-columns:1fr}.hero-3d-col{min-height:50vh}header nav{display:none}#about{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header data-mobile-nav="#mobileNav">
+  <a href="#" class="logo">LUXÉ</a>
+  <nav><a href="#collection">Collection</a><a href="#about">About</a><a href="#stores">Stores</a></nav>
+  <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+</header>
+<div class="mobile-drawer" id="mobileNav"><div class="mobile-drawer-panel"><a href="#collection">Collection</a><a href="#about">About</a><a href="#stores">Stores</a></div></div>
+<section class="hero-editorial">
+  <div class="hero-text reveal">
+    <p class="season">Spring / Summer 2026</p>
+    <h1>STYLE IS EXPRESSION</h1>
+    <p>Exclusive designs, premium materials, and limited collections crafted for the bold.</p>
+    <a href="#collection" class="shop-link">View Collection</a>
+  </div>
+  <div class="hero-3d-col"><div class="hero-3d-stage" id="hero3d"></div></div>
+</section>
+<section id="collection">
+  <h2>New Arrivals</h2>
+  <div class="scroll-track">
+    <div class="coll-card reveal"><div class="img"></div><h3>Silk Evening Gown</h3><p>Italian silk</p><div class="price">$2,450</div></div>
+    <div class="coll-card reveal"><div class="img" style="background:linear-gradient(135deg,#e8eaf6,#fce4ec)"></div><h3>Structured Blazer</h3><p>Paris atelier</p><div class="price">$890</div></div>
+    <div class="coll-card reveal"><div class="img" style="background:linear-gradient(135deg,#f3e5f5,#ede7f6)"></div><h3>Leather Tote</h3><p>Full-grain calfskin</p><div class="price">$1,200</div></div>
+    <div class="coll-card reveal"><div class="img" style="background:linear-gradient(135deg,#fce4ec,#fff3e0)"></div><h3>Cashmere Coat</h3><p>Mongolian cashmere</p><div class="price">$3,100</div></div>
+  </div>
+</section>
+<section id="about">
+  <h2 class="reveal">"Fashion is the armor to survive the reality of everyday life."</h2>
+  <div class="reveal"><p>At LUXÉ, every piece is a work of art. Sustainable production, ethical sourcing, timeless elegance. Shop our new collection today.</p><br><button class="shop-link" style="border:none;cursor:pointer;background:#fff;color:#111" data-modal="#shopModal">Shop Now</button></div>
+</section>
+<section id="stores" style="padding:4rem 5%;text-align:center">
+  <h2 class="reveal" style="font-family:'Tenor Sans',serif;font-size:1.5rem;margin-bottom:1rem;font-weight:400">Flagship Stores</h2>
+  <p class="reveal" style="color:#888">Paris · Milan · New York · Tokyo · Dubai</p>
+</section>
+<div class="modal-overlay" id="shopModal"><div class="modal-box"><button class="modal-close" data-modal-close>×</button><h3 style="font-family:'Tenor Sans',serif;font-weight:400">Join VIP Club</h3><p>Get early access to new collections and exclusive 20% discount.</p><input type="email" placeholder="Email" style="width:100%;padding:.85rem;border:1px solid #ddd;margin-bottom:1rem;font-family:inherit"><button class="shop-link" style="width:100%;border:none;cursor:pointer;background:#111;color:#fff" onclick="alert('Demo: Welcome to VIP Club!')">Join Free</button></div></div>
+<a href="../index.html" class="back-portfolio">← All Pages</a>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../js/live3d.js"></script>
+<script src="../js/site.js"></script>
+<script>
+Live3D.create('hero3d', {
+  bgColor: 0x111111, accentColor: 0xec4899, accentColor2: 0xa855f7, autoRotate: 0.007, mouseStrength: 2,
+  build(g, s, THREE) {
+    g.add(new THREE.Mesh(new THREE.OctahedronGeometry(1.6, 0), new THREE.MeshPhysicalMaterial({ color: 0xec4899, metalness: .4, roughness: .02, transmission: .4, transparent: true, opacity: .9, clearcoat: 1, emissive: 0x831843, emissiveIntensity: .2 })));
+    for (let i = 0; i < 3; i++) {
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(2 + i * .5, .012, 16, 100), new THREE.MeshBasicMaterial({ color: [0xec4899, 0xa855f7, 0xf472b6][i], transparent: true, opacity: .35 - i * .08 }));
+      ring.rotation.x = Math.PI / 2 + i * .3; ring.userData.ring = i; g.add(ring);
+    }
+    for (let i = 0; i < 12; i++) {
+      const gem = new THREE.Mesh(new THREE.OctahedronGeometry(.08, 0), new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 1, roughness: 0, emissive: 0xffffff, emissiveIntensity: .5 }));
+      const a = (i / 12) * Math.PI * 2; gem.position.set(Math.cos(a) * 2.2, Math.sin(a * 3) * .4, Math.sin(a) * 2.2); gem.userData.a = a; g.add(gem);
+    }
+  },
+  onFrame(g, t) {
+    g.children.forEach(c => {
+      if (c.userData.ring !== undefined) c.rotation.z = t * (.5 + c.userData.ring * .2);
+      if (c.userData.a !== undefined) { const a = c.userData.a + t; c.position.set(Math.cos(a) * 2.2, Math.sin(t * 2 + c.userData.a) * .5, Math.sin(a) * 2.2); }
+    });
+  }
+});
+</script>
+</body>
+</html>
